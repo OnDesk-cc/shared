@@ -20,6 +20,7 @@ export function LanguageSelect({
 	label,
 	automaticLabel,
 	className = "",
+	fieldClassName = "field sk-select",
 }: {
 	/** null es «Automático». */
 	value: Locale | null;
@@ -32,6 +33,8 @@ export function LanguageSelect({
 	/** Lo que significa null aquí; por defecto «Automatic» («Same as the owner» en un workspace). */
 	automaticLabel?: string;
 	className?: string;
+	/** La clase del desplegable; `field` sólo toma el estilo de Clear Sky dentro de una consola (`.site.sk`). */
+	fieldClassName?: string;
 }) {
 	const { s } = useSharedStrings();
 	const id = useId();
@@ -40,7 +43,7 @@ export function LanguageSelect({
 			<span className="sk-label mb-0!">{label ?? s.language.label}</span>
 			<select
 				id={id}
-				className="field sk-select"
+				className={fieldClassName}
 				value={value ?? ""}
 				disabled={disabled}
 				onChange={(e) => onChange(e.target.value === "" ? null : (e.target.value as Locale))}>
@@ -65,6 +68,7 @@ export function PublicLanguageSelect({ className = "" }: { className?: string })
 	return (
 		<LanguageSelect
 			className={className}
+			fieldClassName="sk-field"
 			value={locale}
 			allowAutomatic={false}
 			onChange={(next) => {
