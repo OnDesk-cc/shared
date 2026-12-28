@@ -17,7 +17,7 @@ import { useId, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import type { JsonSchema } from "../../worker/json-schema";
 import { FieldShell } from "../console-kit";
-import { AppTile } from "../sky";
+import { AppMark } from "../sky";
 import { hasList, paramControl, paramRequiredError, PRODUCT_LABELS, visibleParams, type CatalogAction, type FlowStep, type Variable } from "./automations-model";
 import { catalogText, paramText } from "./catalog-i18n";
 import { useSharedStrings } from "../../i18n/react";
@@ -65,7 +65,7 @@ export function StepEditor({
 		<li className="sk-card px-5 py-5 sm:px-6">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div className="flex min-w-0 items-center gap-3">
-					{action && <AppTile id={action.product} size="sm" />}
+					{action && <AppMark id={action.product} size="sm" />}
 					<div className="min-w-0">
 						<p className="sk-small">{t(a.step, { n })}</p>
 						<p className="font-medium leading-tight text-(--sk-ink) [overflow-wrap:anywhere]">

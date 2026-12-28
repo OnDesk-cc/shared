@@ -12,7 +12,7 @@
  * Reglas que cumplen todas: el mensaje de un campo tiene su sitio antes de
  * aparecer; un estado se dice con una palabra, nunca sólo con un color; la
  * elevación es sombra, nunca borde y sombra a la vez; el color de una app sólo
- * vive en su baldosa.
+ * vive en su logo.
  */
 import {
 	Fragment,

@@ -4,7 +4,7 @@
  *
  *   AutomationsPanel    la sección «Automations» de Ajustes de una app:
  *                       - «Start here»: las que empiezan en esta app, con su
- *                         ruta de baldosas, su frase, su estado y lo de 7 días;
+ *                         ruta de logos, su frase, su estado y lo de 7 días;
  *                         con `canManage`, se abren, se crean y se pausan;
  *                       - «Act here»: las que tocan esta app desde otra, de sólo
  *                         lectura, con el enlace a la app donde empiezan;

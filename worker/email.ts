@@ -150,7 +150,7 @@ export interface Emailer {
 // ─── La tarjeta: el cielo claro hecho apto para correo ───────────────────────
 //
 // Un correo de producto en el mundo «Clear Sky» (2026-10-04): sobre el suelo
-// azulado, la marca de la app (su baldosa y su nombre) y una tarjeta blanca con
+// azulado, la marca de la app (su logo y su nombre) y una tarjeta blanca con
 // un titular, una o dos frases, UNA acción (la píldora azul marino) y los datos
 // en filas con filetes finos. Es la misma forma que
 // `ondesk/functions/_lib/email.ts`; la versión de ondesk lleva además el código y
@@ -158,9 +158,11 @@ export interface Emailer {
 // estilos en línea en todo lo que importa (el `<style>` sólo lleva la consulta de
 // móvil y la protección del modo oscuro), `bgcolor` además de estilos, columna de
 // 600px fluida por debajo y claro solo. Los radios los ignora Outlook de
-// escritorio, que pinta lo mismo en cuadrado. La baldosa es una imagen alojada
-// en el dominio de la app (`/brand/icon-light.png`, del kit de marca) sobre una
-// celda de su color: con las imágenes bloqueadas queda un cuadrado de su color.
+// escritorio, que pinta lo mismo en cuadrado. El logo es una imagen alojada
+// en el dominio de la app (`/brand/mark-email.png`, del kit de marca), suelto
+// sobre el suelo: con las imágenes bloqueadas queda el nombre. Los correos de
+// antes de 2026-12-28 piden `icon-light.png` sobre una celda del color de la app;
+// por eso ese archivo lleva siempre su cuadrado blanco.
 // Hay dos copias a mano de esto (`halo-realtime/src/notify.ts` y
 // `nexus-realtime/src/notify.ts`): un cambio de diseño se hace en las tres.
 
@@ -177,15 +179,8 @@ const ACCENT = "#2f6be0";
 const DANGER_BG = "#fbeceb";
 const DANGER_FG = "#8f2219";
 
-/** El color de cada app (el de su baldosa); el de OnDesk es el acento. */
-const APP_HUE: Record<string, string> = {
-	pulse: "#0b9fb3",
-	vault: "#17996a",
-	orbit: "#ee6c2b",
-	nexus: "#4466f2",
-	halo: "#8f55e8",
-	atlas: "#5aa82e",
-};
+/** Las apps que tienen logo propio en su dominio. */
+const APPS = new Set(["pulse", "vault", "orbit", "nexus", "halo", "atlas"]);
 
 /**
  * La app de una marca. Se deduce de la última palabra del nombre de marca
@@ -195,14 +190,13 @@ const APP_HUE: Record<string, string> = {
  */
 function appFor(brandName: string): string | null {
 	const last = brandName.trim().split(/\s+/).pop()?.toLowerCase() ?? "";
-	return last in APP_HUE ? last : null;
+	return APPS.has(last) ? last : null;
 }
 
-/** La marca sobre la tarjeta: la baldosa (imagen alojada sobre su color) y el nombre. */
+/** La marca sobre la tarjeta: el logo (imagen alojada) y el nombre. */
 function brandRow(name: string, app: string | null): string {
-	const hue = app ? APP_HUE[app] : ACCENT;
-	const src = app ? `https://${app}.ondesk.cc/brand/icon-light.png` : "https://ondesk.cc/brand/icon-light.png";
-	return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td width="30" height="30" bgcolor="${hue}" style="width:30px;height:30px;border-radius:8px;background:${hue};"><img src="${src}" width="30" height="30" alt="" style="display:block;width:30px;height:30px;border:0;border-radius:8px;" /></td><td style="padding-left:10px;font-family:${FONT};font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.02em;color:${INK};" class="ink-text">${escapeHtml(name)}</td></tr></table>`;
+	const src = app ? `https://${app}.ondesk.cc/brand/mark-email.png` : "https://ondesk.cc/brand/icon-light.png";
+	return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td width="30" height="30" style="width:30px;height:30px;"><img src="${src}" width="30" height="30" alt="" style="display:block;width:30px;height:30px;border:0;" /></td><td style="padding-left:10px;font-family:${FONT};font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.02em;color:${INK};" class="ink-text">${escapeHtml(name)}</td></tr></table>`;
 }
 
 function heading(text: string): string {

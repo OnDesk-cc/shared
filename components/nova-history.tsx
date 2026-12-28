@@ -6,7 +6,7 @@
  *
  *   NovaHistory     la lista y sus estados: cargando (tres filas con la forma de
  *                   una real), vacío, fallo y la lista agrupada.
- *   NovaOriginMark  la baldosa de la app donde empezó, o la marca de OnDesk si
+ *   NovaOriginMark  el logo de la app donde empezó, o la marca de OnDesk si
  *                   fue en la consola.
  */
 import { RotateCcw } from "lucide-react";
@@ -14,7 +14,7 @@ import { isProductId } from "../lib/lines";
 import { LinkArrow, textLinkClass } from "./console";
 import { novaErrorMessage } from "./nova";
 import { groupConversations, historyTime, type NovaConversationSummary } from "./nova-dock-state";
-import { AppTile, Mark } from "./sky";
+import { AppMark, Mark } from "./sky";
 import { useSharedStrings } from "../i18n/react";
 import type { Locale } from "../i18n/locale";
 import { SHARED_STRINGS } from "../i18n/strings";
@@ -30,7 +30,7 @@ export class NovaHistoryError extends Error {
 
 export function NovaOriginMark({ product }: { product: string | null }) {
 	if (product === "console") return <Mark className="size-[22px] shrink-0" />;
-	if (product && isProductId(product)) return <AppTile id={product} size="xs" />;
+	if (product && isProductId(product)) return <AppMark id={product} size="xs" />;
 	return <span className="size-[22px] shrink-0" aria-hidden="true" />;
 }
 

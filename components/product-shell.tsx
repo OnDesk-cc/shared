@@ -3,9 +3,9 @@
  * consola de ondesk, para que pasar de la consola a una app, o de una app a
  * otra, se sienta como quedarse en el mismo sitio.
  *
- * - A la izquierda, la barra lateral: la baldosa y el nombre de la app, el
+ * - A la izquierda, la barra lateral: el logo y el nombre de la app, el
  *   selector de workspace, la acción que crea algo en esta app, sus destinos y,
- *   debajo, las otras cinco apps con su baldosa y la consola de OnDesk. Fija
+ *   debajo, las otras cinco apps con su logo y la consola de OnDesk. Fija
  *   mientras la página se mueve; en un teléfono es un cajón.
  * - Arriba, la barra: el buscador y las acciones (Nova, ayuda, avisos, la
  *   cuenta). Se vuelve vidrio cuando la página se desplaza.
@@ -32,7 +32,7 @@ import {
 } from "../presence/status";
 import { PresenceRing } from "../presence/presence-dot";
 import { Monogram } from "./console-kit";
-import { AppTile, Mark } from "./sky";
+import { AppMark, Mark } from "./sky";
 import { useSharedStrings } from "../i18n/react";
 
 // ─── el marco ────────────────────────────────────────────────────────────────
@@ -117,7 +117,7 @@ export function ProductFrame({
 	const brand = (size: "sm" | "md") =>
 		home(
 			<>
-				<AppTile id={app} size={size === "md" ? "sm" : "xs"} />
+				<AppMark id={app} size={size === "md" ? "sm" : "xs"} />
 				{APP_NAME[app]}
 			</>,
 			`inline-flex items-center gap-2.5 font-semibold tracking-[-0.03em] text-(--sk-ink) no-underline ${size === "md" ? "text-[1.0625rem]" : "text-[1rem]"}`,
@@ -223,7 +223,7 @@ export function ProductFrame({
 
 /**
  * El marco de las pantallas de una app que aún no están en un workspace (el
- * selector, el 404 de fuera): la barra superior con la baldosa de la app y lo
+ * selector, el 404 de fuera): la barra superior con el logo de la app y lo
  * que haga falta a la derecha, sin barra lateral, como el selector de la
  * consola de ondesk. Una barra de un workspace que todavía no se ha elegido
  * sería una promesa vacía.
@@ -247,7 +247,7 @@ export function BareFrame({
 			<header className="sk-header sticky top-0 z-40">
 				<div className="mx-auto flex h-16 w-full max-w-[72rem] items-center gap-3 px-4 sm:px-6">
 					<a href={homeHref} className="inline-flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.03em] text-(--sk-ink) no-underline">
-						<AppTile id={app} size="sm" />
+						<AppMark id={app} size="sm" />
 						{APP_NAME[app]}
 					</a>
 					<div className="ml-auto flex items-center gap-2">{right}</div>
@@ -293,7 +293,7 @@ export function SideLinkBody({ icon: Icon, active, badge, children }: { icon: Lu
 	);
 }
 
-/** Las otras cinco apps, con su baldosa, y la consola de OnDesk al final. */
+/** Las otras cinco apps, con su logo, y la consola de OnDesk al final. */
 function SidebarApps({ current, hrefFor, consoleHref }: { current: ProductId; hrefFor: (id: ProductId) => string; consoleHref: string }) {
 	const { s } = useSharedStrings();
 	const row =
@@ -305,7 +305,7 @@ function SidebarApps({ current, hrefFor, consoleHref }: { current: ProductId; hr
 				{PRODUCT_IDS.filter((id) => id !== current).map((id) => (
 					<li key={id}>
 						<a href={hrefFor(id)} className={row}>
-							<AppTile id={id} size="xs" />
+							<AppMark id={id} size="xs" />
 							{APP_NAME[id]}
 						</a>
 					</li>

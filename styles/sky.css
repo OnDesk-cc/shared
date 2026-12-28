@@ -10,7 +10,7 @@
  * - Sólo claro. Suelo `--sk-ground`, tinta azul marino para titulares y para la
  *   única píldora primaria; un solo acento (`--sk-accent`) para la marca, los
  *   enlaces y el foco.
- * - Los seis colores de app sólo aparecen dentro de las baldosas de icono y en
+ * - Los seis colores de app sólo aparecen en los logos de las apps, en los interruptores y en
  *   las lunas del planeta; nunca como texto ni como fondo de sección.
  * - Una sola familia (Geist). Jerarquía por tamaño y peso, nunca por una
  *   segunda familia ni por monoespaciada.
@@ -239,7 +239,7 @@
 	}
 }
 
-/* ── baldosa de icono: el único sitio donde vive el color de una app ─────── */
+/* ── baldosa de icono: lo que no es una app (la consola, el sitio, la suite) ─ */
 .sk .sk-tile {
 	--tile: var(--sk-accent);
 	display: inline-flex;
@@ -497,7 +497,7 @@
 	box-shadow: var(--sk-shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 	backdrop-filter: blur(10px);
 }
-/* Un interruptor de acceso: la baldosa de la app encendida o apagada. */
+/* Un interruptor de acceso: el logo de la app en un color, encendido o apagado. */
 .sk .sk-toggle {
 	--tile: var(--sk-accent);
 	position: relative;

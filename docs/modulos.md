@@ -80,7 +80,7 @@ archivo nuevo es importable sin tocar `package.json`.
 <!-- BEGIN generated:modules -->
 <!-- No edites aquí: lo reescribe `npm run docs`. -->
 
-Módulos de las carpetas publicadas (109), con la primera línea de su comentario de cabecera.
+Módulos de las carpetas publicadas (111), con la primera línea de su comentario de cabecera.
 
 | Archivo | Qué hace |
 | --- | --- |
@@ -122,11 +122,13 @@ Módulos de las carpetas publicadas (109), con la primera línea de su comentari
 | [`components/nova.tsx`](../components/nova.tsx) | Nova, la hoja del asistente, una sola para los seis productos (2026-10-06). |
 | [`components/product-shell.tsx`](../components/product-shell.tsx) | El marco de un producto en el mundo «Clear Sky» (2026-10-04): la forma de la consola de ondesk, para que pasar de la consola a una app, o de una app a otra, se sienta… |
 | [`components/segmented.tsx`](../components/segmented.tsx) | El conmutador (2026-10-06): dos a cinco maneras de ver lo mismo (Board \| List, All \| Unread, Reply \| Internal note, los días de una semana). |
-| [`components/sky.tsx`](../components/sky.tsx) | La marca y la baldosa de app del mundo «Clear Sky», para los seis productos. |
+| [`components/sky.tsx`](../components/sky.tsx) | La marca de OnDesk y los logos de las apps, para la consola, el sitio y los seis productos. |
 | [`components/tag.tsx`](../components/tag.tsx) | La píldora de un dato (2026-10-06): el tipo de un elemento, un permiso, un estado, una prioridad. |
 | [`components/theme-provider.tsx`](../components/theme-provider.tsx) | El mundo del mapa se lee a la luz del día: no hay tema oscuro en el sitio, en la puerta, en las consolas ni en los seis productos (decidido el 2026-09-29). |
 | [`components/topbar.tsx`](../components/topbar.tsx) | Las piezas de la barra superior de un producto (2026-10-06): el buscador, la campana, la ayuda y el botón de glifo sobre el que van. |
 | [`hooks/map.ts`](../hooks/map.ts) | Los hooks de las piezas de consola (`components/console-kit.tsx`), iguales que en `ondesk/src/features/frontend/hooks.ts`: el reloj del horario, el aviso que se apaga… |
+| [`lib/app-marks.test.ts`](../lib/app-marks.test.ts) | — |
+| [`lib/app-marks.ts`](../lib/app-marks.ts) | Los logos de los seis productos (2026-12-28): la geometría y los tonos, puros y sin React. |
 | [`lib/crud-api.test.ts`](../lib/crud-api.test.ts) | — |
 | [`lib/crud-api.ts`](../lib/crud-api.ts) | El cliente CRUD que se repetía en cada feature, escrito una vez. |
 | [`lib/crud-hooks.ts`](../lib/crud-hooks.ts) | Los hooks de React Query que van encima de `crud-api.ts`. |

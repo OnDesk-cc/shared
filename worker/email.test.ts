@@ -28,3 +28,10 @@ test("notificationEmail traduce los textos fijos de la plantilla", () => {
 	assert.match(en, /Hi Ana, te invitaron/);
 	assert.match(en, /Open in Halo/);
 });
+
+test("el logo de la app va suelto: su imagen de correo y ninguna celda del color de la app", () => {
+	const { notificationEmail } = createEmailer({ brandName: "OnDesk Vault", productName: "Vault" });
+	const html = notificationEmail({ recipientName: "Ana", heading: "Hello", body: "there", url: "https://vault.ondesk.cc", ctaLabel: "Open", locale: "en" });
+	assert.match(html, /https:\/\/vault\.ondesk\.cc\/brand\/mark-email\.png/);
+	assert.doesNotMatch(html, /icon-light\.png|#17996a/);
+});

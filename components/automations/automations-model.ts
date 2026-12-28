@@ -286,7 +286,7 @@ export function automationsUrl(novaHost: string, path: string, params: Record<st
 
 export type ToneWord = "neutral" | "accent" | "warning" | "danger" | "success";
 
-/** La app donde empieza y las apps donde actúa (sin repetir, en el orden de los pasos): la ruta de baldosas de una fila. */
+/** La app donde empieza y las apps donde actúa (sin repetir, en el orden de los pasos): la ruta de logos de una fila. */
 export function flowProducts(catalog: Catalog, flow: { trigger_product: AutomationProduct; steps: { tool: string }[] }): { from: AutomationProduct; to: AutomationProduct[] } {
 	const to: AutomationProduct[] = [];
 	for (const step of flow.steps) {
